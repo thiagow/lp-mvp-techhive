@@ -74,12 +74,17 @@ export default function Hero() {
             />
           </div>
 
-          {/* Headline */}
-          <h1
-            className="font-extrabold tracking-tight text-white text-balance"
-            style={{ fontSize: 'clamp(2.25rem, 5vw, 3.5rem)', lineHeight: 1.18, marginBottom: '1.25rem' }}
+          {/* Headline — linha de contexto + preço em destaque + prazo */}
+          <p
+            className="font-semibold text-white text-balance"
+            style={{ fontSize: 'clamp(1.1rem, 2.2vw, 1.5rem)', lineHeight: 1.3, marginBottom: '0.25rem' }}
           >
-            Sua{' '}
+            Sua ideia vira sistema ou MVP
+          </p>
+          <h1
+            className="font-extrabold tracking-tight text-balance"
+            style={{ fontSize: 'clamp(2.75rem, 7vw, 5rem)', lineHeight: 1.05, marginBottom: '0.25rem' }}
+          >
             <span
               style={{
                 background: 'linear-gradient(90deg, #2563EB 0%, #00A0FF 55%, #8B5CF6 100%)',
@@ -88,21 +93,15 @@ export default function Hero() {
                 backgroundClip: 'text',
               }}
             >
-              ideia
-            </span>{' '}
-            vira um produto digital em até{' '}
-            <span
-              style={{
-                background: 'linear-gradient(90deg, #2563EB 0%, #00A0FF 55%, #8B5CF6 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
-            >
-              10 dias úteis
+              A partir de R$ 1.990
             </span>
-            .
           </h1>
+          <p
+            className="font-semibold text-white text-balance"
+            style={{ fontSize: 'clamp(1.1rem, 2.2vw, 1.5rem)', lineHeight: 1.3, marginBottom: '1.25rem' }}
+          >
+            em até 10 dias úteis.
+          </p>
 
           {/* Subheadline */}
           <p
@@ -114,40 +113,16 @@ export default function Hero() {
               margin: '0 auto 2rem',
             }}
           >
-            Receba uma proposta detalhada em até 24 horas, sem reuniões intermináveis.
+            Preço fixo, escopo travado em contrato. Receba sua proposta comercial detalhada em até 24 horas — sem reuniões intermináveis.
           </p>
 
           {/* CTA Button */}
-          <div className="flex justify-center mb-10">
+          <div className="flex flex-col items-center mb-10">
             <button
               onClick={() => handleCtaRedirect('hero_primary_cta')}
-              className="group inline-flex items-center justify-center gap-2 cursor-pointer"
-              style={{
-                backgroundColor: '#00A0FF',
-                color: '#FFFFFF',
-                padding: '14px 32px',
-                borderRadius: '8px',
-                fontWeight: 700,
-                fontSize: '15px',
-                letterSpacing: '0.3px',
-                border: 'none',
-                transition: 'background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease',
-                whiteSpace: 'nowrap',
-              }}
-              onMouseEnter={(e) => {
-                const btn = e.currentTarget as HTMLButtonElement;
-                btn.style.backgroundColor = '#0087D4';
-                btn.style.transform = 'translateY(-2px)';
-                btn.style.boxShadow = '0 8px 24px rgba(0,160,255,0.4)';
-              }}
-              onMouseLeave={(e) => {
-                const btn = e.currentTarget as HTMLButtonElement;
-                btn.style.backgroundColor = '#00A0FF';
-                btn.style.transform = 'translateY(0)';
-                btn.style.boxShadow = 'none';
-              }}
+              className="btn-primary group inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              Quero Receber Proposta em 24h
+              GARANTIR PROPOSTA COM PREÇO FIXO
               <svg
                 width="18"
                 height="18"
@@ -162,6 +137,7 @@ export default function Hero() {
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </button>
+            <p className="microcopy">Escopo técnico e comercial em até 24h, sem compromisso.</p>
           </div>
 
           {/* Trust Items — 3 colunas com ícones */}

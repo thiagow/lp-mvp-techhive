@@ -59,7 +59,7 @@ export default function Guarantee() {
                 </tr>
                 <tr>
                   <td className="feature-col">Investimento</td>
-                  <td className="highlight-col">A partir de R$ 4.800</td>
+                  <td className="highlight-col">A partir de R$ 1.990</td>
                   <td>R$ 30k–R$ 80k</td>
                   <td>R$ 12k–18k/mês</td>
                 </tr>
