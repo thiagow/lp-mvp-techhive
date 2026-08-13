@@ -33,11 +33,14 @@ export default function Hero() {
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
           background:
-            'linear-gradient(180deg, rgba(11,15,25,0.55) 0%, rgba(11,15,25,0.18) 40%, rgba(11,15,25,0.45) 100%)',
+            'linear-gradient(180deg, rgba(11,15,25,0.62) 0%, rgba(11,15,25,0.34) 40%, rgba(11,15,25,0.50) 100%)',
         }}
       />
 
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+      <div
+        className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8"
+        style={{ paddingTop: 'clamp(48px, 10vw, 104px)', paddingBottom: 'clamp(40px, 8vw, 88px)' }}
+      >
         <div className="max-w-3xl mx-auto text-center">
 
           {/* Badge */}
@@ -74,38 +77,72 @@ export default function Hero() {
             />
           </div>
 
-          {/* Headline — linha de contexto + preço em destaque + prazo */}
-          <p
-            className="font-semibold text-white text-balance"
-            style={{ fontSize: 'clamp(1.1rem, 2.2vw, 1.5rem)', lineHeight: 1.3, marginBottom: '0.25rem' }}
-          >
-            Sua ideia vira sistema ou MVP
-          </p>
-          <h1
-            className="font-extrabold tracking-tight text-balance"
-            style={{ fontSize: 'clamp(2.75rem, 7vw, 5rem)', lineHeight: 1.05, marginBottom: '0.25rem' }}
+          {/* Headline — benefício/resultado em destaque */}
+          <div className="relative" style={{ marginBottom: '1.5rem' }}>
+            {/* Halo escuro para separar o texto do padrão de fundo */}
+            <div
+              aria-hidden="true"
+              className="absolute pointer-events-none"
+              style={{
+                inset: '-15% -8%',
+                background: 'radial-gradient(60% 75% at 50% 50%, rgba(2,4,10,0.65) 0%, rgba(2,4,10,0) 72%)',
+                filter: 'blur(18px)',
+                zIndex: -1,
+              }}
+            />
+            <h1 className="font-extrabold tracking-tight text-balance">
+              <span
+                style={{
+                  fontSize: 'clamp(2.5rem, 6vw, 4.25rem)',
+                  lineHeight: 1.08,
+                  background: 'linear-gradient(90deg, #4C8DFF 0%, #22C0FF 55%, #A78BFA 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  filter: 'drop-shadow(0 4px 18px rgba(0,0,0,0.55))',
+                }}
+              >
+                Sua ideia vira sistema rodando em até 10 dias úteis.
+              </span>
+            </h1>
+          </div>
+
+          {/* Cápsula de oferta — preço + preço fixo/escopo travado */}
+          <div
+            className="inline-flex flex-col sm:flex-row items-center mb-6 px-6 py-4 sm:py-3.5"
+            style={{
+              borderRadius: '24px',
+              border: '1px solid rgba(0,160,255,0.30)',
+              backgroundColor: 'rgba(0,160,255,0.06)',
+              backdropFilter: 'blur(6px)',
+            }}
           >
             <span
-              style={{
-                background: 'linear-gradient(90deg, #2563EB 0%, #00A0FF 55%, #8B5CF6 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
+              className="font-bold text-white"
+              style={{ fontSize: 'clamp(1.35rem, 2.8vw, 1.75rem)', lineHeight: 1.2, whiteSpace: 'nowrap' }}
             >
               A partir de R$ 1.990
             </span>
-          </h1>
-          <p
-            className="font-semibold text-white text-balance"
-            style={{ fontSize: 'clamp(1.1rem, 2.2vw, 1.5rem)', lineHeight: 1.3, marginBottom: '1.25rem' }}
-          >
-            em até 10 dias úteis.
-          </p>
+            <span
+              aria-hidden="true"
+              style={{ backgroundColor: 'rgba(0,160,255,0.35)' }}
+              className="w-10 h-px my-3 sm:my-0 sm:w-px sm:h-5 sm:mx-4"
+            />
+            <span
+              className="flex items-start gap-1.5 font-semibold uppercase tracking-[0.06em] text-center sm:text-left"
+              style={{ fontSize: '0.78rem', color: 'rgba(150,220,255,0.95)', maxWidth: 240 }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}>
+                <rect x="4" y="11" width="16" height="9" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              Preço fixo · Escopo travado em contrato
+            </span>
+          </div>
 
           {/* Subheadline */}
           <p
-            className="font-normal leading-relaxed"
+            className="font-normal leading-relaxed block"
             style={{
               fontSize: '1.05rem',
               color: 'rgba(220,230,255,0.85)',
@@ -113,7 +150,7 @@ export default function Hero() {
               margin: '0 auto 2rem',
             }}
           >
-            Preço fixo, escopo travado em contrato. Receba sua proposta comercial detalhada em até 24 horas — sem reuniões intermináveis.
+            Receba sua proposta comercial detalhada em até 24 horas — sem reuniões intermináveis.
           </p>
 
           {/* CTA Button */}
